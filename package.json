@@ -1,12 +1,12 @@
 {
-  "name": "pi-pstack-adapter",
+  "name": "pi-pstack",
   "version": "0.1.0",
   "type": "module",
   "description": "Run pstack workflows and local subagents in Pi.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sorafujitani/pi-pstack-adapter.git"
+    "url": "git+https://github.com/sorafujitani/pi-pstack.git"
   },
   "keywords": ["pi-package", "pstack"],
   "engines": {

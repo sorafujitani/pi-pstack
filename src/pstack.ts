@@ -127,7 +127,7 @@ function registerWorkers(pi: ExtensionAPI, skillRoot: string, adapter: string) {
 }
 
 export function addPstack(pi: ExtensionAPI, skillRoot: string) {
-    const bundle = loadSkillsFromDir({ dir: skillRoot, source: "pi-pstack-adapter" }).skills;
+    const bundle = loadSkillsFromDir({ dir: skillRoot, source: "pi-pstack" }).skills;
     const setupPath = join(adapterDir, "setup-pstack", "SKILL.md");
     const adapter = readFileSync(join(adapterDir, "pi.md"), "utf8");
     registerSetup(pi);

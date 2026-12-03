@@ -22,10 +22,13 @@ async function loadSnapshot(pi: ExtensionAPI, skillsDir?: string): Promise<strin
         if (!hasSkills(skills)) throw new Error(`No pstack skills in ${skills}.`);
         return skills;
     }
-    const cache = join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "pi-pstack-adapter");
+    const cacheRoot = process.env.XDG_CACHE_HOME || join(homedir(), ".cache");
+    const cache = join(cacheRoot, "pi-pstack");
     const snapshot = join(cache, revision);
     const skills = join(snapshot, "skills");
     if (hasSkills(skills)) return skills;
+    const legacySkills = join(cacheRoot, "pi-pstack-adapter", revision, "skills");
+    if (hasSkills(legacySkills)) return legacySkills;
     if (/^(1|true|yes)$/i.test(process.env.PI_OFFLINE ?? "")) {
         throw new Error("No cached pstack snapshot. Start once online or set PI_PSTACK_SKILLS_DIR.");
     }
